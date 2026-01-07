@@ -1,9 +1,11 @@
+
 // ================== IMPORTS ==================
 const express = require('express');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const Task = require('./models/Task'); // modelo de tarefas
+const { swaggerDocs } = require('./swagger'); // <--- adiciona aqui o Swagger
 
 // ================== CONFIGURAÇÃO ==================
 const app = express();
@@ -13,12 +15,10 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // ================== CONEXÃO COM MONGO ==================
-mongoose.connect('mongodb://127.0.0.1:27017/todoDB', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-})
-.then(() => console.log('Conectado ao MongoDB'))
-.catch(err => console.error('Erro ao conectar no MongoDB:', err));
+mongoose.connect('mongodb://127.0.0.1:27017/todoDB')
+  .then(() => console.log('Conectado ao MongoDB'))
+  .catch(err => console.error('Erro ao conectar no MongoDB:', err));
+
 
 // ================== ROTAS ==================
 
@@ -79,5 +79,6 @@ app.delete('/tasks/:id', async (req, res) => {
 
 // ================== INICIAR SERVIDOR ==================
 app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+  swaggerDocs(app, PORT);
 });
