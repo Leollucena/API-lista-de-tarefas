@@ -11,11 +11,13 @@ const options = {
     },
     servers: [
       {
-        url: "http://localhost:3000",
+        url: process.env.NODE_ENV === 'production' 
+          ? process.env.API_URL || "https://sua-api.onrender.com"
+          : "http://localhost:3000",
       },
     ],
   },
-  apis: ["./routes/*.js"], // aqui ele vai ler as rotas pra gerar a doc
+  apis: ["./app.js"], // aqui ele vai ler as rotas pra gerar a doc
 };
 
 const swaggerSpec = swaggerJsDoc(options);
